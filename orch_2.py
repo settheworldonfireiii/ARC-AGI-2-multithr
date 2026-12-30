@@ -72,10 +72,14 @@ class Example(BaseModel):
     output: GRID
 
 
+class TestInput(BaseModel):  # no output field: test answers are dropped on load
+    input: GRID
+
+
 class Challenge(BaseModel):
     id: str
     train: list[Example]
-    test: list[Example]
+    test: list[TestInput]
 
 
 
